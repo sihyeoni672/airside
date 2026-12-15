@@ -1,0 +1,93 @@
+/* Phone layouts, including landscape safe areas */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;padding-left:max(3%,env(safe-area-inset-left));padding-right:max(3%,env(safe-area-inset-right));padding-top:max(16px,env(safe-area-inset-top));padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+button,select,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,select,.calendar select{min-height:44px;-webkit-appearance:none}
+.calendar button{width:44px;min-width:44px;height:44px}
+.calendar select{-webkit-appearance:none;min-width:0}
+.monthChoice,.numbers>div,.row>*,nav div,nav button,.day>*{min-width:0}
+.day .peakCell small{text-align:left;color:var(--text);font-weight:650}
+
+#hours{grid-template-columns:repeat(12,minmax(0,1fr))}
+#hours button{min-width:0;overflow-wrap:anywhere}
+#hours .myHour{overflow:visible}
+table{table-layout:fixed}
+td,th{overflow-wrap:anywhere}
+td a{display:inline-flex;min-height:44px;align-items:center}
+td{padding-top:4px;padding-bottom:4px}
+#range,#syncInfo{line-height:1.65}
+@media(max-width:830px){
+ body{background:linear-gradient(#dff3ff,#f3faff 520px) no-repeat,#f3faff}
+ #hours{grid-template-columns:repeat(8,minmax(0,1fr))}
+ .numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .numbers b{font-size:clamp(17px,4.9vw,22px)}
+ .numbers small{font-size:12px}
+ .day{grid-template-columns:1.2fr .8fr 1.55fr .85fr 1fr;gap:6px;min-height:56px;padding:10px 4px}
+ .day.label{min-height:32px;padding:4px}
+ .day span:last-child{font-size:12px}
+}
+@media(max-width:680px){
+ body{font-size:14px}
+ header{margin-bottom:12px}
+ .calendar{margin:10px auto 14px;padding:3px}
+ article,section{padding:14px 12px}
+ #hours{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+ #hours button{font-size:12px;line-height:1.3;letter-spacing:-.3px}
+ #hours b{font-size:15px}
+ .day{grid-template-columns:1.2fr .85fr 1.7fr 1fr 15px;gap:5px;padding:10px 3px}
+ .day .more{font-size:0!important}
+ .day .more:after{content:"›";font-size:22px;line-height:1}
+ .day.label span:last-child{visibility:hidden}
+ .day .badge{font-size:12px}
+ .day .peakCell small{font-size:12px}
+ .day b{white-space:normal}
+ .keys{gap:8px;font-size:12px}
+ .keys span{white-space:nowrap}
+ td:last-child,th:last-child{display:none}
+ td,th{font-size:13px;padding-left:2px;padding-right:2px}
+ th:first-child{width:19%}th:nth-child(2){width:23%}th:nth-child(3){width:42%}th:nth-child(4){width:16%}
+ #date{font-size:16px}
+ #daily article>.row{gap:5px}
+ #range{font-size:12px}
+ section{background:linear-gradient(120deg,#075a9d,#0879b7)}
+ section h1{font-size:21px}
+ section .row{gap:3px}
+ section .numbers{margin-top:14px}
+ nav button{font-size:14px}
+}
+@media(max-width:369px){
+ #hours{grid-template-columns:repeat(4,minmax(0,1fr))}
+ article,section{padding:12px 9px}
+ .numbers small{font-size:11px}
+ .numbers b{font-size:16px}
+ .day{font-size:13px;gap:3px}
+ .day.label,.day .badge{font-size:11px}
+ #date{font-size:15px}
+ nav{gap:4px}
+ nav div{gap:0}
+ .calendar select{width:158px}
+}
+@media(max-width:310px){
+ nav{grid-template-columns:1fr}
+ .day{grid-template-columns:1fr 1fr 1fr}
+ .day .peakCell,.day .more{grid-row:2}
+ .day .peakCell{grid-column:1/3}
+ .day.label{display:none}
+ .numbers{grid-template-columns:1fr 1fr}
+}
+.myHour:after{right:0;top:-8px}
+
+#home{background:transparent;border:0;padding:0 5px;margin-left:-5px;display:flex;align-items:center}
+#home:hover{background:#ffffff80}
+#range,.legend{display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap;font-size:13px;color:#405d73}
+.legend b{color:#214763}
+.legend>div{display:flex;align-items:center;flex-wrap:wrap;gap:8px 15px}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend span:before{content:"";height:9px;width:9px;border-radius:50%;background:var(--ink)}
+.hourly{margin-top:14px}
+@media(max-width:680px){
+ #range,.legend{font-size:12px;gap:6px}
+ #range>div{display:grid;grid-template-columns:1fr 1.15fr;width:100%;gap:5px}
+ .legend span{gap:4px}
+ .hourly>div{gap:5px 9px}
+}
